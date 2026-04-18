@@ -485,7 +485,10 @@
   </div>
 </header>
 
-<form id="storyForm" action="https://formspree.io/f/xykbvdrb" method="POST" novalidate>
+<form id="storyForm" action="https://formspree.io/f/xykbvdrb" method="POST">
+  <!-- Formspree control fields -->
+  <input type="hidden" name="_subject" value="New Story Intake — Heartstrings Studio">
+  <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
 
   <!-- SECTION 1 — YOU -->
   <section class="section">
@@ -747,35 +750,12 @@
     });
   });
 
-  // Form submission with Formspree AJAX
+  // Friendly loading state on submit — form submits natively to Formspree
   const form = document.getElementById('storyForm');
-  const successMsg = document.getElementById('successMsg');
   const submitBtn = document.getElementById('submitBtn');
-
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
+  form.addEventListener('submit', () => {
     submitBtn.disabled = true;
     submitBtn.textContent = 'Sending\u2026';
-
-    try {
-      const data = new FormData(form);
-      const res = await fetch(form.action, {
-        method: 'POST',
-        body: data,
-        headers: { 'Accept': 'application/json' }
-      });
-      if (res.ok) {
-        form.classList.add('hidden');
-        successMsg.classList.add('active');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      } else {
-        throw new Error('Submission failed');
-      }
-    } catch (err) {
-      submitBtn.disabled = false;
-      submitBtn.textContent = 'Send the story \u2192';
-      alert('Something went wrong sending your story. Please try again, or email it directly to heartstringsstudiowv@gmail.com.');
-    }
   });
 </script>
 
